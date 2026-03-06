@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>»—‰«„Ã ﬂ«‘Ì—</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            direction: rtl;
+            text-align: right;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .product-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .product-item {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+            width: 200px;
+        }
+        .product-item img {
+            max-width: 100%;
+            height: auto;
+        }
+        button {
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .cart {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            background-color: #f8f9fa;
+        }
+        .cart h2 {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>»—‰«„Ã ﬂ«‘Ì—</h1>
+        <div class="product-list" id="product-list">
+            <!-- «·„‰ Ã«  ” ı÷«› Â‰« œÌ‰«„ÌﬂÌ« -->
+        </div>
+
+        <div class="cart" id="cart">
+            <h2>«·”·…</h2>
+            <ul id="cart-items"></ul>
+            <p><strong>«·≈Ã„«·Ì:</strong> <span id="total">0</span> —Ì«·</p>
+        </div>
+    </div>
+
+    <script>
+        // ﬁ«∆„… «·„‰ Ã« 
+        const products = [
+            { name: 'ﬂÊﬂ«ﬂÊ·«', price: 10, image: 'https://via.placeholder.com/150' },
+            { name: '‘Ì»”', price: 5, image: 'https://via.placeholder.com/150' },
+            { name: '„«¡', price: 3, image: 'https://via.placeholder.com/150' },
+        ];
+
+        const productList = document.getElementById('product-list');
+        const cartItems = document.getElementById('cart-items');
+        const totalElement = document.getElementById('total');
+
+        let cart = [];
+        let total = 0;
+
+        // ≈÷«›… «·„‰ Ã«  ≈·Ï «·Ê«ÃÂ…
+        products.forEach(product => {
+            const productElement = document.createElement('div');
+            productElement.className = 'product-item';
+            productElement.innerHTML = `
+                <img src="${product.image}" alt="${product.name}">
+                <h3>${product.name}</h3>
+                <p>${product.price} —Ì«·</p>
+                <button onclick="addToCart('${product.name}', ${product.price})">√÷› ≈·Ï «·”·…</button>
+            `;
+            productList.appendChild(productElement);
+        });
+
+        // ≈÷«›… „‰ Ã ≈·Ï «·”·…
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            total += price;
+
+            //  ÕœÌÀ «·”·…
+            const cartItem = document.createElement('li');
+            cartItem.textContent = `${name} - ${price} —Ì«·`;
+            cartItems.appendChild(cartItem);
+
+            //  ÕœÌÀ «·≈Ã„«·Ì
+            totalElement.textContent = total;
+        }
+    </script>
+</body>
+</html>
